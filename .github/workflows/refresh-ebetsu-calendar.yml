@@ -7,6 +7,11 @@ on:
     # downloaded when the page changed.
     - cron: "30 18 * * 0"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Read the PDFs again even if the page has not changed"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +30,7 @@ jobs:
 
       # Unlike the other cities' scripts, this one needs packages (PDF rendering).
       - run: npm ci
-      - run: npm run fetch:ebetsu
+      - run: npm run fetch:ebetsu ${{ inputs.force && '-- --force' || '' }}
 
       - name: Commit changes if any
         run: |
