@@ -1,0 +1,43 @@
+name: Refresh Ebetsu calendar data
+
+on:
+  schedule:
+    # Every Monday 03:30 JST (Sunday 18:30 UTC). The city publishes the next
+    # October-September calendar in early September. The large PDFs are only
+    # downloaded when the page changed.
+    - cron: "30 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Unlike the other cities' scripts, this one needs packages (PDF rendering).
+      - run: npm ci
+      - run: npm run fetch:ebetsu
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/ebetsu/calendar.json data/ebetsu/source.json; then
+            echo "No data changes."
+            exit 0
+          fi
+          git add data/ebetsu/calendar.json data/ebetsu/source.json
+          git commit -m "chore: refresh Ebetsu calendar data"
+          git pull --rebase
+          git push
+
+      - run: node scripts/check-calendar-coverage.mjs ebetsu

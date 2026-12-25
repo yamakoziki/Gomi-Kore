@@ -5,12 +5,141 @@
   "datasetName": "江別市 地区別「ごみ・資源物の収集日カレンダー」（PDF、13地区）",
   "license": "江別市の公式サイトの「ごみ・資源物の収集日カレンダー」PDF（13地区分）を出典として、日付・地区・収集品目という事実情報のみをアプリ独自の形式で再構成したもの。CC-BY等の明示的なオープンデータライセンスは付与されていない（サイト利用規約は複製・商用利用を原則禁止しているが、事実情報自体は著作権保護の対象外と解される）。PDFのデザイン・文言はそのまま複製せず、出典明記・非公式アプリである旨の表示のもとで利用している。",
   "creditText": "本アプリのごみ収集データは、江別市が公開している地区別「ごみ・資源物の収集日カレンダー」を基に作成しています。",
-  "officialUrl": "https://www.city.ebetsu.hokkaido.jp/soshiki/seiso-haikibutsu/120614.html",
+  "officialUrl": "https://www.city.ebetsu.hokkaido.jp/soshiki/seiso-haikibutsu/154084.html",
   "sortingDictionaryUrl": "https://www.city.ebetsu.hokkaido.jp/site/gomi/2021.html",
-  "datasetUrl": "https://www.city.ebetsu.hokkaido.jp/soshiki/seiso-haikibutsu/120614.html",
+  "datasetUrl": "https://www.city.ebetsu.hokkaido.jp/soshiki/seiso-haikibutsu/154084.html",
   "calendarPeriod": {
-    "start": "2025-10-01",
-    "end": "2026-09-30"
+    "start": "2026-10-01",
+    "end": "2027-09-30"
   },
-  "lastVerifiedAt": "2026-08-06"
+  "lastVerifiedAt": "2026-12-25",
+  "areaTowns": {
+    "1": [
+      "ゆめみ野(東・南)町",
+      "上江別(市街地)",
+      "上江別(東・西・南)町",
+      "条丁目",
+      "緑町(東・西)"
+    ],
+    "2": [
+      "あけぼの町",
+      "いずみ野",
+      "朝日町",
+      "東光町",
+      "江別太(市街地)",
+      "王子",
+      "萌えぎ野(中央・東・西)",
+      "萩ヶ岡",
+      "豊幌(市街地)",
+      "豊幌(花園町・はみんぐ町・美咲町)"
+    ],
+    "3": [
+      "一番町",
+      "元江別",
+      "元江別本町",
+      "元町",
+      "対雁",
+      "幸町",
+      "弥生町",
+      "若草町",
+      "野幌松並町",
+      "錦町"
+    ],
+    "4": [
+      "向ヶ丘",
+      "東野幌町",
+      "牧場町",
+      "見晴台",
+      "野幌町",
+      "高砂町"
+    ],
+    "5": [
+      "元野幌(農村地区)",
+      "大麻(農村地区)",
+      "工栄町",
+      "江別太(農村地区)",
+      "角山",
+      "豊幌(農村地区)",
+      "野幌若葉町"
+    ],
+    "6": [
+      "文京台",
+      "文京台南町",
+      "文京台東町",
+      "野幌代々木町"
+    ],
+    "7": [
+      "あさひが丘",
+      "東野幌(市街地)",
+      "東野幌本町",
+      "緑ヶ丘",
+      "野幌屯田町",
+      "野幌東町",
+      "野幌美幸町"
+    ],
+    "8": [
+      "上江別(農村地区)",
+      "中央町",
+      "新栄台",
+      "東野幌(農村地区)",
+      "西野幌",
+      "野幌寿町"
+    ],
+    "9": [
+      "野幌住吉町",
+      "野幌末広町"
+    ],
+    "10": [
+      "大麻元町",
+      "大麻北町",
+      "大麻園町",
+      "大麻晴美町",
+      "大麻栄町"
+    ],
+    "11": [
+      "大麻ひかり町",
+      "大麻中町",
+      "大麻宮町",
+      "大麻扇町",
+      "大麻桜木町",
+      "大麻沢町",
+      "大麻西町"
+    ],
+    "12": [
+      "元野幌(市街地)",
+      "大麻南樹町",
+      "大麻新町",
+      "大麻東町",
+      "大麻泉町",
+      "大麻高町",
+      "美原"
+    ],
+    "13": [
+      "中島",
+      "八幡",
+      "篠津"
+    ]
+  },
+  "calendarPages": [
+    {
+      "url": "https://www.city.ebetsu.hokkaido.jp/soshiki/seiso-haikibutsu/154084.html",
+      "startYear": 2026,
+      "updated": "2026年9月3日",
+      "pdfUrls": {
+        "1": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83290.pdf",
+        "2": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83291.pdf",
+        "3": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83292.pdf",
+        "4": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83293.pdf",
+        "5": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83294.pdf",
+        "6": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83295.pdf",
+        "7": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83296.pdf",
+        "8": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83297.pdf",
+        "9": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83298.pdf",
+        "10": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83299.pdf",
+        "11": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83300.pdf",
+        "12": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83301.pdf",
+        "13": "https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/83302.pdf"
+      }
+    }
+  ]
 }

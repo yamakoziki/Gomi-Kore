@@ -34,4 +34,7 @@ jobs:
           fi
           git add data/otaru/calendar.json data/otaru/source.json
           git commit -m "chore: refresh Otaru calendar data"
+          git pull --rebase
           git push
+
+      - run: node scripts/check-calendar-coverage.mjs otaru

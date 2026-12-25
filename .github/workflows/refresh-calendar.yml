@@ -33,4 +33,7 @@ jobs:
           fi
           git add data/sapporo/calendar.json data/sapporo/source.json
           git commit -m "chore: refresh Sapporo calendar data"
+          git pull --rebase
           git push
+
+      - run: node scripts/check-calendar-coverage.mjs sapporo

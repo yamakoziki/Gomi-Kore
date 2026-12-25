@@ -3,6 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Commits pushed by the refresh workflows do not trigger "push" (GitHub ignores
+  # events caused by GITHUB_TOKEN), so publish refreshed data when they finish.
+  workflow_run:
+    workflows:
+      - Refresh Sapporo calendar data
+      - Refresh Otaru calendar data
+      - Refresh Ebetsu calendar data
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

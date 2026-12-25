@@ -63,26 +63,36 @@ const withRanges = calendarResources.map((r) => ({ resource: r, range: parseDate
 const current = withRanges.find(({ range }) => range && range.start <= today && today <= range.end);
 const chosen = (current ?? withRanges.sort((a, b) => (b.resource.last_modified ?? "").localeCompare(a.resource.last_modified ?? ""))[0])
   .resource;
+// When the next period is already published, bundle it too, so the app does not
+// run out of data on October 1.
+const upcoming = withRanges.filter(({ range }) => range && range.start > today).map(({ resource }) => resource);
+const resourcesToRead = [...new Set([chosen, ...upcoming])];
 
 const categoryTableResource = resources.find((r) => (r.name ?? "").includes("ごみ種別"));
 
 const calendarResourceId = chosen.id;
-console.log(`Using calendar resource: ${chosen.name} (${calendarResourceId})`);
-
-const url = new URL(source.apiBaseUrl);
-url.searchParams.set("resource_id", calendarResourceId);
-url.searchParams.set("limit", "400");
-const json = await fetchJson(url);
-if (!json.success) {
-  throw new Error("Sapporo calendar API returned success=false");
-}
-
 const areaColumnNames = areaMapping.areas.map((area) => area.columnName);
 const knownCodes = new Set(categoriesData.categories.map((c) => c.code).filter(Boolean));
 const unknownCodes = new Set();
 
-const days = json.result.records
-  .map((record) => {
+// If the city replaces the current period with the next one before October 1, the
+// days already bundled for the current period are still needed.
+const previous = JSON.parse(await readFile(path.join(dataDir, "calendar.json"), "utf-8"));
+const periodStartYear = Number(today.slice(0, 4)) - (today.slice(5) < "10-01" ? 1 : 0);
+const daysByDate = new Map(
+  previous.days.filter((day) => day.date >= `${periodStartYear}-10-01`).map((day) => [day.date, day]),
+);
+
+for (const resource of resourcesToRead) {
+  console.log(`Using calendar resource: ${resource.name} (${resource.id})`);
+  const url = new URL(source.apiBaseUrl);
+  url.searchParams.set("resource_id", resource.id);
+  url.searchParams.set("limit", "400");
+  const json = await fetchJson(url);
+  if (!json.success) {
+    throw new Error("Sapporo calendar API returned success=false");
+  }
+  for (const record of json.result.records) {
     const areas = {};
     for (const columnName of areaColumnNames) {
       const raw = record[columnName];
@@ -90,13 +100,11 @@ const days = json.result.records
       if (code && !knownCodes.has(code)) unknownCodes.add(code);
       areas[columnName] = code;
     }
-    return {
-      date: String(record["日付"]).slice(0, 10),
-      weekday: String(record["曜"]),
-      areas,
-    };
-  })
-  .sort((a, b) => a.date.localeCompare(b.date));
+    const date = String(record["日付"]).slice(0, 10);
+    daysByDate.set(date, { date, weekday: String(record["曜"]), areas });
+  }
+}
+const days = [...daysByDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 
 if (unknownCodes.size > 0) {
   console.warn(

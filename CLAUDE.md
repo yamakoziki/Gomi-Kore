@@ -33,7 +33,9 @@ npm run fetch:otaru          # data/otaru/calendar.json を CSV から再生成
 
 - CI（`.github/workflows/ci.yml`）は push/PR (main) で `lint` → `test` → `build` を実行する。
 - `deploy.yml` は main への push で `test` → `build`（`GITHUB_PAGES=true`）→ GitHub Pages に公開する。
-- `refresh-calendar.yml` / `refresh-otaru-calendar.yml` は週次スケジュールで対応する `fetch:*` スクリプトを実行し、差分があれば `data/{muni}/calendar.json` と `source.json` を自動コミットする。ebetsu 用の fetch スクリプトはまだ無く、`data/ebetsu/calendar.json` は手動更新。
+- `refresh-calendar.yml`（札幌）/ `refresh-otaru-calendar.yml` / `refresh-ebetsu-calendar.yml` は週次スケジュールで対応する `fetch:*` スクリプトを実行し、差分があれば `data/{muni}/calendar.json` と `source.json` を自動コミットする。最後に `scripts/check-calendar-coverage.mjs` が残り10日を切ったデータを検出するとワークフローが失敗し、GitHubからメールで通知される。
+- 自動コミットは `GITHUB_TOKEN` によるpushのため `deploy.yml` の `push` では起動しない。`deploy.yml` の `workflow_run` で更新ワークフローの完了後に公開する。更新ワークフローを追加・改名したら `workflow_run.workflows` も直すこと。
+- 江別市はAPI/CSVが無く、毎年9月に新しいページと13地区のPDFが公開される。`scripts/fetch-ebetsu-calendar.mjs` が市のページから最新のカレンダーを探し、`scripts/lib/ebetsu-pdf.mjs` がPDFを描画してマスの背景色で種別を判定する（PDFの文字データは欠落・文字化けがあり使えない）。レイアウト・凡例色・町名の構成が変わった場合は誤ったデータを書かずにエラーで止まる。
 - テストは vitest + happy-dom + `@testing-library/react`（セットアップ: `src/setupTests.ts`）。`virtual:pwa-register` は `src/test-mocks/virtual-pwa-register.ts` にエイリアスされる（`vitest.config.ts`）。
 
 ## アーキテクチャ概要（実装済み）
