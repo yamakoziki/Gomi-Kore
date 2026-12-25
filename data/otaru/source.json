@@ -9,12 +9,12 @@
   "sortingDictionaryUrl": "https://www.city.otaru.lg.jp/docs/2022070700107",
   "datasetUrl": "https://www.city.otaru.lg.jp/docs/2022070700107",
   "csvIndexUrl": "https://www.city.otaru.lg.jp/docs/2022070700107",
-  "calendarCsvUrl": "https://www.city.otaru.lg.jp/docs/2022070700107/file_contents/2026gomicalendar.csv",
+  "calendarCsvUrl": "https://www.city.otaru.lg.jp/docs/2022070700107/file_contents/2027gomicalendar.csv",
   "areaMappingCsvUrl": "https://www.city.otaru.lg.jp/docs/2022070700107/file_contents/chikudata.csv",
   "itemDictionaryCsvUrl": "https://www.city.otaru.lg.jp/docs/2022070700107/file_contents/bunbetsu_hayamihyo2.csv",
   "calendarPeriod": {
     "start": "2026-01-01",
-    "end": "2026-12-31"
+    "end": "2027-12-31"
   },
-  "lastVerifiedAt": "2026-12-20"
+  "lastVerifiedAt": "2026-12-25"
 }

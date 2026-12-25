@@ -92,40 +92,41 @@ function normalizeCode(raw) {
 
 console.log(`Looking up current calendar CSV link from ${source.csvIndexUrl} ...`);
 const indexHtml = await (await fetch(source.csvIndexUrl)).text();
-const match = indexHtml.match(/file_contents\/(\d{4}gomicalendar\.csv)/);
-if (!match) {
+// Around New Year the page lists both years (2026gomicalendar.csv and
+// 2027gomicalendar.csv), so read every listed file and merge them. Taking only
+// the first one would leave the app without data after December 31.
+const calendarFileNames = [
+  ...new Set([...indexHtml.matchAll(/file_contents\/(\d{4}gomicalendar\.csv)/g)].map((m) => m[1])),
+].sort();
+if (calendarFileNames.length === 0) {
   throw new Error(
     "Could not find a {year}gomicalendar.csv link on the index page — the page structure may have changed.",
   );
 }
-const calendarFileName = match[1];
-const calendarCsvUrl = `${source.csvIndexUrl}/file_contents/${calendarFileName}`;
-console.log(`Using calendar CSV: ${calendarCsvUrl}`);
 
-const csvText = await fetchSjisText(calendarCsvUrl);
-const rows = parseCsv(csvText);
-const header = rows[0];
-const areaColumnNames = header.slice(2);
+const calendarCsvUrls = calendarFileNames.map((name) => `${source.csvIndexUrl}/file_contents/${name}`);
+const calendarCsvUrl = calendarCsvUrls[calendarCsvUrls.length - 1];
 
 const knownCodes = new Set(categoriesData.categories.map((c) => c.code).filter(Boolean));
 const unknownCodes = new Set();
 
-const days = rows
-  .slice(1)
-  .map((row) => {
+const daysByDate = new Map();
+for (const url of calendarCsvUrls) {
+  console.log(`Using calendar CSV: ${url}`);
+  const rows = parseCsv(await fetchSjisText(url));
+  const areaColumnNames = rows[0].slice(2);
+  for (const row of rows.slice(1)) {
     const areas = {};
     areaColumnNames.forEach((columnName, i) => {
       const code = normalizeCode(row[2 + i]);
       if (code && !knownCodes.has(code)) unknownCodes.add(code);
       areas[columnName] = code;
     });
-    return {
-      date: normalizeDate(row[0]),
-      weekday: row[1],
-      areas,
-    };
-  })
-  .sort((a, b) => a.date.localeCompare(b.date));
+    const date = normalizeDate(row[0]);
+    daysByDate.set(date, { date, weekday: row[1], areas });
+  }
+}
+const days = [...daysByDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 
 if (unknownCodes.size > 0) {
   console.warn(
